@@ -1,16 +1,21 @@
-const { shareAll, withModuleFederationPlugin, SharedMappings } = require('@angular-architects/module-federation/webpack');
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
 
 module.exports = withModuleFederationPlugin({
-
   name: 'mf-finanzas',
 
   exposes: {
     './Component': './projects/mf-finanzas/src/app/app.component.ts',
-    './ProductModule': './projects/mf-finanzas/src/products/products.module.ts',
+    './ProductsModule': './projects/mf-finanzas/src/app/products/products.module.ts',
   },
 
   shared: {
-    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    ...shareAll({
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: 'auto',
+    }),
   },
-  SharedMappings:["@commons-lib"]
+
+  // 👇 Escribe esto en minúsculas
+  sharedMappings: ['@commons-lib'],
 });

@@ -3,12 +3,12 @@ const { shareAll, withModuleFederationPlugin } = require('@angular-architects/mo
 module.exports = withModuleFederationPlugin({
 
   remotes: {
-    "mfFinanzas": "http://localhost:4201/remoteEntry.js",
-    "mfPersonal": "http://localhost:4200/remoteEntry.js",
+    "mf-finanzas": "http://localhost:4201/remoteEntry.js",
+    "mf-personal": "http://localhost:4202/remoteEntry.js",
   },
 
   shared: {
     ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
   },
-
+  sharedMappings: ["@commons-lib"]
 });

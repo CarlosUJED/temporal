@@ -6,10 +6,11 @@ module.exports = withModuleFederationPlugin({
 
   exposes: {
     './Component': './projects/mf-personal/src/app/app.component.ts',
+    "./PaymentComponent":  "./projects/mf-personal/src/app/payment/payment.component.ts",
   },
 
   shared: {
     ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
   },
-
+ sharedMappings: ["@commons-lib"],
 });

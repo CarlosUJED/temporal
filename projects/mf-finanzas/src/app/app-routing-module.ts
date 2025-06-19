@@ -8,7 +8,7 @@ const routes: Routes = [
       import('./products/products.module').then((m) => m.ProductsModule),
   },
 ];
-
+//projects\mf-finanzas\src\app\products\products.module.ts
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
