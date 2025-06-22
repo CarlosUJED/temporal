@@ -25,7 +25,7 @@ export class AuthorizedComponent implements OnInit {
     });
   }
   getToken() {
-    alert('Code received: ' + this.code);
+   // alert('Code received: ' + this.code);
     this.authService.getToken(this.code).subscribe({
       next: (data) => {
         console.log('Token received:', data);

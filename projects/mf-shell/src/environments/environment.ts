@@ -11,5 +11,6 @@ export const environment = {
   code_verifier: 'vaJQvOcb8RfWoZWFvpSLAQjUywZx2VUiG6cAZpr7MV7',
   logout_url: 'http://127.0.0.1:9000/logout',
   token_url: 'http://127.0.0.1:9000/oauth2/token',
-  grant_type: 'authorization_code'
+  grant_type: 'authorization_code',
+  resource_url: 'http://localhost:8080/resource/',
 };

@@ -1,13 +1,14 @@
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { environment } from 'projects/mf-shell/src/environments/environment.development';
 
 @Component({
   standalone:true,
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  styleUrls: ['./home.component.scss'],
+  imports: [RouterModule  ]
 })
 export class HomeComponent implements OnInit {
   authorize_uri = environment.authorize_uri;
@@ -28,7 +29,7 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    
+
   }
 
   onLogin(): void {

@@ -9,7 +9,8 @@ export const environment = {
   code_challenge_method: 'S256',
   code_challenge: 'meWMSrkRBnMbd5RRseIVwuFGFOU6xwHi0_LgQyCOd1A',
   code_verifier: 'vaJQvOcb8RfWoZWFvpSLAQjUywZx2VUiG6cAZpr7MV7',
-   logout_url: 'http://localhost:9000/logout',
-     token_url: 'http://localhost:9000/oauth2/token',
-  grant_type: 'authorization_code'
+  logout_url: 'http://localhost:9000/logout',
+  token_url: 'http://localhost:9000/oauth2/token',
+  grant_type: 'authorization_code',
+  resource_url: 'http://localhost:8080/resource/',
 };

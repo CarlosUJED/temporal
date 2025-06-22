@@ -7,6 +7,9 @@ const routes: Routes = [
     loadChildren: () =>
       import('./products/products.module').then((m) => m.ProductsModule),
   },
+  {
+    path: 'products',
+  }
 ];
 //projects\mf-finanzas\src\app\products\products.module.ts
 @NgModule({
