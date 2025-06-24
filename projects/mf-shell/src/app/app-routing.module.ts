@@ -2,12 +2,18 @@ import { UserComponent } from './../../../mf-finanzas/src/app/user/user.componen
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthorizedComponent } from './components/authorized/authorized.component';
+import { LogoutComponent } from './components/logout/logout.component';
+import { HomeComponent } from './components/home/home.component';
 
 const routes: Routes = [
-  // {
-  //   path:'',
-  //   component: HomeComponent
-  // },
+  {
+    path: '',
+    component:HomeComponent
+  },
+  {
+    path:'logout',
+    component: LogoutComponent
+  },
   {
     path:'authorized',
     component:AuthorizedComponent

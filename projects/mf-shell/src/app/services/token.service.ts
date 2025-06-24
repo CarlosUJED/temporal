@@ -9,7 +9,7 @@ export class TokenService {
 
   constructor() { }
 
-    setTokens(access_token: string, refresh_token: string): void {
+  setTokens(access_token: string, refresh_token: string): void {
       localStorage.removeItem(ACCESS_TOKEN);
       localStorage.removeItem(REFRESH_TOKEN);
     localStorage.setItem(ACCESS_TOKEN, access_token);
@@ -22,5 +22,9 @@ export class TokenService {
 
   getRefreshToken(): string | null {
     return localStorage.getItem(REFRESH_TOKEN);
-  } 
+  }
+  clear(): void {
+    localStorage.removeItem(ACCESS_TOKEN);
+    localStorage.removeItem(REFRESH_TOKEN);
+  }
 }

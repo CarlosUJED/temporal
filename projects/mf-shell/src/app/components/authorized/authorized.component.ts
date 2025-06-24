@@ -1,6 +1,6 @@
 import { AuthService } from './../../services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TokenService } from '../../services/token.service';
 
 @Component({
@@ -15,7 +15,8 @@ export class AuthorizedComponent implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private authService: AuthService,
-    private tokenService: TokenService // Assuming you have a TokenService for handling tokens
+    private tokenService: TokenService, // Assuming you have a TokenService for handling tokens
+    private router:Router
   ) { }
 
   ngOnInit(): void {
@@ -30,6 +31,7 @@ export class AuthorizedComponent implements OnInit {
       next: (data) => {
         console.log('Token received:', data);
         this.tokenService.setTokens(data.access_token, data.refresh_token);
+        this.router.navigate(['']); // Navigate to home or any other page after successful login
         // You can store the token in localStorage or sessionStorage if needed
      //   localStorage.setItem('access_token', data.access_token);
       },

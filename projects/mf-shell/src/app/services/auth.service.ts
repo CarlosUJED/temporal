@@ -30,7 +30,7 @@ export class AuthService {
     console.warn('Requesting token with body:', body.toString());
     console.warn('Requesting token with headers:', httpOptions.headers);
     console.warn('Token URL:', this.token_url);
-    alert('Requesting token with body: ' + body.toString());
+ //   alert('Requesting token with body: ' + body.toString());
     return this.httpClient.post<any>(this.token_url, body, httpOptions);
   }
 }
