@@ -19,26 +19,24 @@ export class AuthorizedComponent implements OnInit {
     private router:Router
   ) { }
 
-  ngOnInit(): void {
-    this.activatedRoute.queryParams.subscribe(data => {
+ ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe( data => {
       this.code = data['code'];
-      this.getToken();
+      const code_verifier = this.tokenService.getVerifier();
+      this.tokenService.deleteVerifier();
+      this.getToken(this.code, code_verifier);
     });
   }
-  getToken() {
-   // alert('Code received: ' + this.code);
-    this.authService.getToken(this.code).subscribe({
-      next: (data) => {
-        console.log('Token received:', data);
-        this.tokenService.setTokens(data.access_token, data.refresh_token);
-        this.router.navigate(['']); // Navigate to home or any other page after successful login
-        // You can store the token in localStorage or sessionStorage if needed
-     //   localStorage.setItem('access_token', data.access_token);
+  getToken(code: string, code_verifier: string): void {
+    this.authService.getToken(code, code_verifier).subscribe(
+      data => {
+       this.tokenService.setTokens(data.access_token, data.refresh_token);
+       this.router.navigate(['']);
       },
-      error: (error) => {
-        console.error('Error fetching token:', error);
+      err => {
+        console.log(err);
       }
-    });
+    );
   }
 }
 

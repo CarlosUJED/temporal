@@ -17,18 +17,18 @@
         <li class="nav-item">
           <a class="nav-link"
              routerLink="/user"
-             routerLinkActive="active">User</a>
+             routerLinkActive="active" *ngIf="isLogged">User</a>
         </li>
         <li class="nav-item">
           <a class="nav-link"
              routerLink="/admin"
-             routerLinkActive="active">Admin</a>
+             routerLinkActive="active"  *ngIf="isAdmin">Admin</a>
         </li>
       </ul>
 
       <form class="d-flex" role="search">
-        <button class="btn btn-outline-success" type="button" (click)="onLogin()">Login</button>
-        <button class="btn btn-outline-danger" type="button" (click)="onLogout()">Logout</button>
+        <button class="btn btn-outline-success" type="button" (click)="onLogin()" *ngIf="!isLogged">Login</button>
+        <button class="btn btn-outline-danger" type="button" (click)="onLogout()" *ngIf="isLogged">Logout</button>
       </form>
     </div>
   </div>
