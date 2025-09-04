@@ -1,0 +1,18 @@
+services:
+  app:
+    container_name: my_app
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: my_app_image:v1
+    ports:
+      - "80:80"
+    expose:
+      - 80
+    networks:
+      - internal_network
+networks:
+  internal_network:
+    driver: bridge
+
+
