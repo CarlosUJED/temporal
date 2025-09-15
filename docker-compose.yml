@@ -6,9 +6,9 @@ services:
       dockerfile: Dockerfile
     image: my_app_image:v1
     ports:
-      - "80:80"
+      - "4200:80"
     expose:
-      - 80
+      - 4200
     networks:
       - internal_network
 networks:

@@ -11,7 +11,7 @@ const routes: Routes = [
     path: 'products',
   }
 ];
-//projects\mf-finanzas\src\app\products\products.module.ts
+
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

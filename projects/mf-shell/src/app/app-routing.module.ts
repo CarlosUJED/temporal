@@ -1,4 +1,3 @@
-import { UserComponent } from './../../../mf-finanzas/src/app/user/user.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthorizedComponent } from './components/authorized/authorized.component';
@@ -21,22 +20,30 @@ const routes: Routes = [
   {
     path: 'payment',
     loadComponent: () =>
-      import('mf-personal/PaymentComponent').then((c) => c.PaymentComponent),
+      import('mf-personal/PaymentComponent')
+    .then((c) => c.PaymentComponent)
+    .catch(() => import('./components/error/error.component')
+    .then(m => m.ErrorComponent))
+
   },
   {
     path: 'user',
     loadComponent: () =>
-      import('mf-finanzas/UserComponent').then((c) => c.UserComponent),
+      import('mf-finanzas/UserComponent')
+    .then((c) => c.UserComponent)
+    .catch(() => import('./components/error/error.component').then(m => m.ErrorComponent))
   },
   {
     path: 'admin',
     loadComponent: () =>
-      import('mf-finanzas/AdminComponent').then((c) => c.AdminComponent),
+      import('mf-finanzas/AdminComponent').then((c) => c.AdminComponent)
+    .catch(() => import('./components/error/error.component').then(m => m.ErrorComponent))
   },
   {
-    path:'',
+    path:'products',
     loadChildren: () =>
       import('mf-finanzas/ProductsModule').then(m => m.ProductsModule)
+    .catch(() => import('./components/error/error.component').then(m => m.ErrorComponent))
   },
   {
     path:'**',

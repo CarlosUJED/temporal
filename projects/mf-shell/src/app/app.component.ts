@@ -2,7 +2,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonsLibService } from '@commons-lib';
 import { MenuComponent } from './components/menu/menu.component';
-import { Router, RouterEvent, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
 @Component({
@@ -12,7 +12,7 @@ import { filter } from 'rxjs';
 })
 export class AppComponent implements OnInit {
   @ViewChild('menu') menu!: MenuComponent;
-  title = 'mf-shell';
+  title = 'shell';
   constructor(
     public commonsLibService:CommonsLibService,
     private router: Router

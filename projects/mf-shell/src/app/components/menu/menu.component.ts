@@ -1,7 +1,7 @@
+import { environment } from './../../../environments/environment';
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { environment } from 'projects/mf-finanzas/src/environments/environment';
 import { TokenService } from '../../services/token.service';
 import { CommonModule } from '@angular/common';
 import * as CryptoJS from 'crypto-js';
@@ -49,7 +49,7 @@ export class MenuComponent implements OnInit {
   }
 
   onLogout(): void {
-  
+
     location.href = this.logout_url;
   }
 
